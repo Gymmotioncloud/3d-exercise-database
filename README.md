@@ -8,9 +8,11 @@ Search **3,727 exercises** by muscle, equipment or movement. Build a workout scr
 |:---:|:---:|:---:|
 | [![Deep push-up](https://gymmotion.com/assets/video-posters/28.webp)](https://gymmotion.com/videos/28-deep-push-up.html) | [![Goblet squat](https://gymmotion.com/assets/video-posters/359.webp)](https://gymmotion.com/videos/359-dumbbell-goblet-squat.html) | [![Kettlebell swing](https://gymmotion.com/assets/video-posters/683.webp)](https://gymmotion.com/videos/683-kettlebell-swing.html) |
 
-## Try the explorer
+## [Try the live explorer](https://gymmotioncloud.github.io/3d-exercise-database/)
 
-Download this repository using **Code → Download ZIP** and extract it. Open [index.html](index.html) in a browser and choose [exercises.json](exercises.json) when prompted. No install or API key. Videos play from Gym Motion and require an internet connection.
+Choose **Free** to watch all 30 samples without a watermark. Use **Get free files** to download from Gym Motion. The All, Home and Gym tabs show watermarked previews.
+
+To run it locally, download this repository using **Code → Download ZIP** and extract it. Open [index.html](index.html) in a browser and choose [exercises.json](exercises.json) when prompted. No install or API key. Videos play from Gym Motion and require an internet connection.
 
 - **Gym**: 2,456 exercises. **Home**: 1,271 exercises.
 - **Free**: 30 exercises from those collections, not 30 additional records. Try `#359` or `kettlebell`.

@@ -17,7 +17,7 @@ video{width:100%;aspect-ratio:16/9;background:white;display:block;object-fit:con
 <p id="status" role="status">Loading exercises...</p>
 <label id="local" hidden>Open <b>exercises.json</b> from your copy of the repository: <input type="file" id="file" accept=".json"></label>
 <main></main><button id="more" hidden>Show more exercises</button>
-<footer>Watermarked previews for evaluation only. <a href="https://gymmotion.com/license/">Gym Motion licence</a></footer>
+<footer>Free samples follow the Gym Motion licence. Watermarked previews are for evaluation only. <a href="https://gymmotion.com/license/">Gym Motion licence</a></footer>
 <script>
 const get = s => document.querySelector(s);
 const search = get('#q'), grid = get('main'), more = get('#more');
@@ -37,20 +37,26 @@ function add(parent, tag, text) {
   return child;
 }
 function show() {
-  for (const e of found.slice(count, count + 9)) {
+  for (const e of found.slice(count, count + (mode === 'Free' ? 30 : 9))) {
     const card = add(grid,'article'), v = add(card,'video');
     v.controls = v.playsInline = v.muted = v.loop = true;
-    v.preload = 'none'; v.poster = e.poster; v.src = e.preview;
-    v.setAttribute('aria-label',e.name + ' preview');
+    const sample = mode === 'Free' && e.freeSample === true;
+    v.preload = 'none';
+    v.poster = sample ? 'https://gymmotion.com/assets/free-exercise-posters/' + e.id + '.webp' : e.poster;
+    v.src = sample ? 'https://gymmotion.com/assets/free-exercises/' + e.id + '.mp4' : e.preview;
+    v.setAttribute('controlslist','nodownload');
+    v.setAttribute('aria-label',e.name + (sample ? ' without watermark' : ' preview'));
     v.onplay = () => grid.querySelectorAll('video').forEach(other => {if(other !== v) other.pause()});
     const box = add(card,'section');
-    add(box,'small','#' + e.id + ' / ' + e.collection + (e.freeSample ? ' / Free sample' : ''));
+    add(box,'small','#' + e.id + ' / ' + (sample ? 'Free · No watermark' : e.collection + (e.freeSample ? ' / Free sample' : '')));
     add(box,'h2',e.name); add(box,'p',e.target + ' · ' + e.equipment);
-    add(box,'a','View exercise →').href = e.page + '?utm_source=github&utm_medium=referral&utm_campaign=explorer';
+    add(box,'a',sample ? 'Get free files →' : 'View exercise →').href = sample
+      ? 'https://gymmotion.com/free-animations/?utm_source=github&utm_medium=referral&utm_campaign=explorer#gallery'
+      : e.page + '?utm_source=github&utm_medium=referral&utm_campaign=explorer';
     count++;
   }
   more.hidden = count >= found.length;
-  get('#status').textContent = found.length ? count + ' of ' + found.length.toLocaleString('en-US') + ' exercises · Watermarked previews' : 'No matches. Try another search or choose All.';
+  get('#status').textContent = found.length ? count + ' of ' + found.length.toLocaleString('en-US') + (mode === 'Free' ? ' free exercises · No watermark' : ' exercises · Watermarked previews') : 'No matches. Try another search or choose All.';
 }
 function refresh() {found = select(rows,mode,search.value); count = 0; grid.replaceChildren(); show()}
 function load(data) {
