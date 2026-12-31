@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercise explorer | Gym Motion</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:24px 4%;background:#f5f8fc;color:#101824;font:16px/1.5 system-ui,sans-serif}
+header,nav,footer,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}header{padding-bottom:18px;border-bottom:1px solid #ccd6e4}header b{letter-spacing:-1px;font-size:22px;font-style:italic}a{color:#104dcc;text-decoration:none}a:hover{text-decoration:underline}
+span{color:#135bff}h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.05em;line-height:1.1;margin:30px 0 20px}
+input,button,.cta{font:inherit;border:1px solid #cad4e5;border-radius:10px;background:#fff;color:inherit;padding:10px 15px;min-height:46px}
+input{flex:1;min-width:min(100%,270px)}button{cursor:pointer}button[aria-pressed=true]{background:#111d33;color:white;border-color:#111d33}.cta{background:#1455e4;color:white;font-weight:600;border:0}button:hover{border-color:#1455e4}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(295px,100%),1fr));gap:18px}
+article{border-radius:16px;overflow:hidden;background:white;border:1px solid #dce4ef;display:flex;flex-direction:column}
+video{width:100%;aspect-ratio:16/9;background:white;display:block;object-fit:contain}section{padding:18px;flex:1;display:flex;flex-direction:column}small{font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1353ce}h2{font-size:20px;line-height:1.2;margin:9px 0}p{color:#45556f}section p{font-size:15px;margin:0 0 16px}section a{font-weight:600;margin-top:auto}footer{margin-top:24px;font-size:14px}#more{margin:24px auto;display:block} [hidden]{display:none!important}@media(max-width:600px){.buttons{width:100%;gap:5px}.buttons button{flex:1;padding:8px}} 
+</style>
+<header><b>GYM <span>MOTION</span></b><a class="cta" href="https://gymmotion.com/free-animations/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=explorer#gallery">Get 30 free exercises</a></header>
+<h1>Find an exercise<span>.</span></h1>
+<nav aria-label="Filter exercises"><input id="q" aria-label="Search by name, muscle, equipment or ID" type="search" placeholder="Try squat, triceps or dumbbell"><div class="buttons" id="tabs"><button aria-pressed="true">All</button><button aria-pressed="false">Gym</button><button aria-pressed="false">Home</button><button aria-pressed="false">Free</button></div></nav>
+<p id="status" role="status">Loading exercises...</p>
+<label id="local" hidden>Open <b>exercises.json</b> from your copy of the repository: <input type="file" id="file" accept=".json"></label>
+<main></main><button id="more" hidden>Show more exercises</button>
+<footer>Watermarked previews for evaluation only. <a href="https://gymmotion.com/license/">Gym Motion licence</a></footer>
+<script>
+const get = s => document.querySelector(s);
+const search = get('#q'), grid = get('main'), more = get('#more');
+let rows = [], found = [], mode = 'All', count = 0;
+function select(list, group, text) {
+  const terms = text.toLowerCase().trim().split(/\s+/);
+  return list.filter(e => {
+    if (group === 'Free' ? !e.freeSample : group !== 'All' && e.collection !== group.toLowerCase()) return false;
+    const words = [e.name, e.bodyPart, e.target, e.equipment, e.type].join(' ').toLowerCase();
+    return terms.every(t => /^#?\d+$/.test(t) ? e.id === Number(t.replace('#','')) : words.includes(t));
+  });
+}
+function add(parent, tag, text) {
+  const child = document.createElement(tag);
+  if (text) child.textContent = text;
+  parent.append(child);
+  return child;
+}
+function show() {
+  for (const e of found.slice(count, count + 9)) {
+    const card = add(grid,'article'), v = add(card,'video');
+    v.controls = v.playsInline = v.muted = v.loop = true;
+    v.preload = 'none'; v.poster = e.poster; v.src = e.preview;
+    v.setAttribute('aria-label',e.name + ' preview');
+    v.onplay = () => grid.querySelectorAll('video').forEach(other => {if(other !== v) other.pause()});
+    const box = add(card,'section');
+    add(box,'small','#' + e.id + ' / ' + e.collection + (e.freeSample ? ' / Free sample' : ''));
+    add(box,'h2',e.name); add(box,'p',e.target + ' · ' + e.equipment);
+    add(box,'a','View exercise →').href = e.page + '?utm_source=github&utm_medium=referral&utm_campaign=explorer';
+    count++;
+  }
+  more.hidden = count >= found.length;
+  get('#status').textContent = found.length ? count + ' of ' + found.length.toLocaleString('en-US') + ' exercises · Watermarked previews' : 'No matches. Try another search or choose All.';
+}
+function refresh() {found = select(rows,mode,search.value); count = 0; grid.replaceChildren(); show()}
+function load(data) {
+  if (!Array.isArray(data) || !data.length || !data.every(e => Number.isInteger(e.id) && ['preview','poster','page'].every(k => /^https:\/\/gymmotion\.com\//.test(e[k])))) throw Error('Invalid catalogue');
+  rows = data; get('#local').hidden = true; refresh();
+}
+search.oninput = refresh; more.onclick = show;
+get('#tabs').onclick = event => {
+  if (event.target.tagName !== 'BUTTON') return;
+  mode = event.target.textContent;
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b === event.target));
+  refresh();
+};
+function manual(){get('#local').hidden=false;get('#status').textContent='Choose the catalogue to start. Your file stays on your device.'}
+get('#file').onchange = async event => {try{load(JSON.parse(await event.target.files[0].text()))}catch{manual()}};
+if (location.protocol === 'file:') manual();
+else fetch('./exercises.json').then(r => r.json()).then(load).catch(manual);
+</script></html>
