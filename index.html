@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exercise explorer | Gym Motion</title>
+<title>3D exercise library & muscle tools | Gym Motion</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:24px 4%;background:#f5f8fc;color:#101824;font:16px/1.5 system-ui,sans-serif}
 header,nav,footer,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}header{padding-bottom:18px;border-bottom:1px solid #ccd6e4}header b{letter-spacing:-1px;font-size:22px;font-style:italic}a{color:#104dcc;text-decoration:none}a:hover{text-decoration:underline}
@@ -10,9 +10,67 @@ input{flex:1;min-width:min(100%,270px)}button{cursor:pointer}button[aria-pressed
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(295px,100%),1fr));gap:18px}
 article{border-radius:16px;overflow:hidden;background:white;border:1px solid #dce4ef;display:flex;flex-direction:column}
 video{width:100%;aspect-ratio:16/9;background:white;display:block;object-fit:contain}section{padding:18px;flex:1;display:flex;flex-direction:column}small{font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1353ce}h2{font-size:20px;line-height:1.2;margin:9px 0}p{color:#45556f}section p{font-size:15px;margin:0 0 16px}section a{font-weight:600;margin-top:auto}footer{margin-top:24px;font-size:14px}#more{margin:24px auto;display:block} [hidden]{display:none!important}@media(max-width:600px){.buttons{width:100%;gap:5px}.buttons button{flex:1;padding:8px}} 
-</style>
-<header><b>GYM <span>MOTION</span></b><a class="cta" href="https://gymmotion.com/free-animations/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=explorer#gallery">Get 30 free exercises</a></header>
-<h1>Find an exercise<span>.</span></h1>
+body{background:#f7f9fd;max-width:1280px;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}header img{display:block;width:146px;height:auto}a{font-weight:650}.row,.strip{display:flex;align-items:center;gap:16px;flex-wrap:wrap}button,.cta{font-weight:600;font-size:15px}button[aria-pressed=true]{background:#155eef;color:#fff;border-color:#155eef}
+.intro,.tools{display:grid;grid-template-columns:0.83fr 1.17fr;gap:4%;align-items:center;margin:42px 0}.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch;margin:0 0 22px}
+.intro h1{font-size:clamp(43px,5vw,68px);line-height:1.01;margin:18px 0}.lead p{font-size:18px;max-width:42ch;margin:18px 0 28px}.lead .row{gap:24px}
+.panel,details{background:white;border:1px solid #d7e0ef;border-radius:20px;box-shadow:0 12px 40px #1c407109;min-width:0;overflow:hidden}
+.fmt{padding:12px;gap:5px;flex-wrap:nowrap;border-bottom:1px solid #e4eaf4}.fmt button{padding:8px;flex:auto;border-color:transparent;font-size:14px}
+#stage{background:white;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;position:relative}
+#stage>*{position:absolute;width:100%;height:100%;object-fit:contain}
+.caption,.inset,details{padding:24px}.caption{border-top:1px solid #eef1f7}.panel h2{font-size:24px;letter-spacing:-.035em;margin:0}
+.panel p{margin:8px 0 16px;line-height:1.5}.caption p{min-height:3em}.strip{justify-content:space-around;padding:20px;background:#101e39;border-radius:14px;color:white}.strip a{color:#9dc5ff}
+.big{font-size:clamp(30px,4vw,44px);letter-spacing:-.045em;margin:5px 0 22px}#studio,#explorer{padding-top:42px}
+.inset{display:flex;flex-direction:column}.inset>a{margin-top:auto;padding-top:18px}.map{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:3%;flex:1}
+#bodyModel{position:relative;aspect-ratio:600/1086;margin:auto;width:100%;max-width:192px}#bodyModel img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#views,#muscles{gap:6px;display:flex;flex-wrap:wrap}#muscles{margin:14px 0 6px}.map button{font-size:14px;min-height:40px;padding:7px 10px}#muscles button[aria-pressed=true]{background:#fff1f1;color:#ac1628;border-color:#f07980}#clearMap{border:0;color:#44536e;text-decoration:underline}
+.tintbox{margin:auto 0;border-radius:12px;overflow:hidden;border:1px solid #e1e7f2}#model{filter:url(#tint)}#palette{gap:10px;margin:18px 0 auto}
+#palette button,#picker{width:39px;min-width:0;min-height:39px;height:39px;padding:3px;border:1px solid #d3dceb;border-radius:50%;flex:none}#palette button{background:var(--swatch);background-clip:content-box}#palette button[aria-pressed=true]{outline:2px solid #131d32}#picker{border-radius:9px}#hex{font:600 14px monospace}
+summary{font-weight:700;cursor:pointer}pre{overflow:auto;background:#111d33;color:#deedff;padding:14px;border-radius:10px;font-size:14px}
+@media(max-width:940px){.intro,.tools{grid-template-columns:1fr;gap:22px;margin:24px 0}.lead p{max-width:62ch}.intro h1 br{display:none}.lead h1 span:before{content:' '}.map{grid-template-columns:minmax(125px,220px) 1fr}.tools{align-items:initial}}
+@media(max-width:560px){body{padding:14px 4%}header img{width:110px}header .cta{font-size:13px;padding:10px;min-height:40px}.intro h1{font-size:39px;margin:10px 0}.lead p{font-size:16px;margin:12px 0 18px}.row{gap:10px}.lead .row{gap:16px;font-size:14px}.fmt{gap:1px;padding:6px}.fmt button{font-size:clamp(11px,3.35vw,14px);padding:6px 2px;min-height:40px}.strip{display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:10px;padding:15px}.panel h2{font-size:21px}.caption,.inset,details{padding:16px}.map{grid-template-columns:43% 1fr}.map button{font-size:13px;padding:6px 8px}.map #views button{flex:1}.panel p{font-size:15px}.caption p{min-height:0}#palette{gap:7px}#studio,#explorer{padding-top:28px}#palette button,#picker{width:34px;height:34px;min-height:34px}#hex{font-size:13px}}
+@media(max-width:370px){.map{grid-template-columns:1fr}#bodyModel{max-width:137px}.map{gap:12px}.strip{font-size:12px}.lead .row{gap:10px}.lead .cta{font-size:13px}header img{width:95px}}</style>
+<header><a href="https://gymmotion.com/"><img src="https://gymmotion.com/assets/gym-motion-blue-black.webp" alt="Gym Motion"></a><a class="cta" href="https://gymmotion.com/free-animations/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=explorer#gallery">Get 30 free exercises</a></header>
+<div class="intro">
+<div class="lead">
+<small>Gym Motion &nbsp; / &nbsp; Developer showcase</small>
+<h1>One exercise.<br><span>Four formats.</span></h1>
+<p>Build a fitness app, a coaching screen or a printable plan with the same 3D athlete. Compare a seated hammer curl across formats, then search 3,727 gym and home exercises.</p>
+<div class="row"><a class="cta" href="#explorer">Explore exercises ↓</a><a href="#studio">Try the tools ↓</a></div>
+</div>
+<div class="panel" id="formats">
+<div class="row fmt" aria-label="Choose media format" role="group"><button aria-pressed="false">MP4</button><button aria-pressed="false">GIF</button><button aria-pressed="false">Illustration</button><button aria-pressed="true">Biomechanics</button></div>
+<div id="stage"></div>
+<div class="caption" aria-live="polite"><h2 id="fmtTitle"></h2><p id="fmtBody"></p><a id="fmtLink"></a></div>
+</div></div>
+<div class="strip"><b>3,727 exercises</b><b>2,456 gym</b><b>1,271 home</b><a href="#explorer" id="toFree">30 free samples ↘</a></div>
+<div id="studio"><small>Hands-on demos</small><h2 class="big">Muscle tools<span>.</span></h2></div>
+<div class="tools">
+<div class="panel inset" id="heatmap">
+<h2>Live Muscle Heatmap</h2>
+<p>Show which muscles a workout targets. Choose a view, then select one or more regions to build your own map.</p>
+<div class="map">
+<div id="bodyModel" role="img" aria-label="Muscle map"></div>
+<div><div class="row" id="views"><button aria-pressed="true">Front</button><button aria-pressed="false">Back</button></div>
+<div id="muscles"></div><button id="clearMap">Clear</button></div>
+</div>
+<a href="https://gymmotion.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=heatmap#live-heatmap">Open full map &amp; export PNG ↗</a>
+</div>
+<div class="panel inset" id="custom">
+<h2>Custom muscle colours</h2>
+<p>Match the muscle highlights to your app. Try a preset or pick your own colour on the cable hanging knee raise.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="tint" color-interpolation-filters="sRGB"><feColorMatrix id="matrix" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></defs></svg>
+<div class="tintbox"><video id="model" playsinline muted loop controls preload="metadata" src="https://gymmotion.com/assets/custom-highlights/cable-hanging-knee-raise.mp4" aria-label="Cable hanging knee raise colour preview"></video></div>
+<div class="row" id="palette"><input type="color" id="picker" value="#155eef" aria-label="Choose a custom colour"><output for="picker" id="hex">#155EEF</output></div>
+<a id="customLink" href="https://gymmotion.com/custom-animations/#muscle-highlight-preview">See custom options ↗</a>
+</div></div>
+<details id="developers"><summary>Developer guide · JSON, CSV &amp; asset IDs</summary>
+<p>Use the numeric exercise ID as your key. The catalogue contains names, muscle targets, equipment, a preview and a poster. The example below finds exercise 359 and opens its public detail page. For production, serve the files covered by your licence.</p>
+<pre><code>const rows = await fetch('./exercises.json').then(r =&gt; r.json());
+const squat = rows.find(row =&gt; row.id === 359);
+console.log(squat.name, squat.target, squat.page);</code></pre>
+<div class="row"><a href="exercises.json">JSON</a><a href="exercises.csv">CSV</a><a href="https://github.com/Gymmotioncloud/3d-exercise-database">View on GitHub ↗</a></div>
+</details>
+<div id="explorer"><small>Exercise database</small><h2 class="big">Find an exercise<span>.</span></h2></div>
 <nav aria-label="Filter exercises"><input id="q" aria-label="Search by name, muscle, equipment or ID" type="search" placeholder="Try squat, triceps or dumbbell"><div class="buttons" id="tabs"><button aria-pressed="true">All</button><button aria-pressed="false">Gym</button><button aria-pressed="false">Home</button><button aria-pressed="false">Free</button></div></nav>
 <p id="status" role="status">Loading exercises...</p>
 <label id="local" hidden>Open <b>exercises.json</b> from your copy of the repository: <input type="file" id="file" accept=".json"></label>
@@ -74,4 +132,64 @@ function manual(){get('#local').hidden=false;get('#status').textContent='Choose 
 get('#file').onchange = async event => {try{load(JSON.parse(await event.target.files[0].text()))}catch{manual()}};
 if (location.protocol === 'file:') manual();
 else fetch('./exercises.json').then(r => r.json()).then(load).catch(manual);
+const site='https://gymmotion.com/', assets=site+'assets/';
+const formats=[
+ ['Exercise videos','Watch the grip, elbow path and tempo through a full repetition. Use MP4 for workout players and coaching screens.','videos','Browse videos','.mp4','-mp4.webp'],
+ ['Animated GIFs','A repeating movement works well in an exercise picker. Show the motion without asking a user to open a player.','animated-gifs','Browse GIFs','.gif'],
+ ['Start & finish illustrations','Compare the two positions side by side. Transparent PNG files fit printable plans, exercise cards and coaching notes.','illustrations','Browse illustrations','-illustration-optimized.webp'],
+ ['Biomechanical analysis','Follow movement phases and estimated joint angles as the athlete curls. Use the annotated view to explain how a rep changes over time.','biomechanical-analysis','Explore biomechanics','-biomechanical.mp4','-biomechanical.webp']
+];
+const fmtButtons=[...document.querySelectorAll('.fmt button')];
+function showFormat(i,play=false){
+ const [title,desc,path,label,suffix,poster]=formats[i], root=assets+'formats/268-hammer-curl';
+ get('#stage').replaceChildren();
+ const el=add(get('#stage'),poster?'video':'img');
+ if(poster){el.muted=el.controls=el.playsInline=el.loop=true;el.poster=root+poster;el.preload='none';el.setAttribute('aria-label',title+' — Seated hammer curl')}
+ else el.alt=title+' — Seated hammer curl';
+ el.src=root+suffix;
+ if(play&&poster&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.play().catch(()=>{});
+ get('#fmtTitle').textContent=title; get('#fmtBody').textContent=desc;
+ get('#fmtLink').textContent=label+' ↗';get('#fmtLink').href=site+path+'/?utm_source=github&utm_medium=referral&utm_campaign=formats';
+ fmtButtons.forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
+}
+fmtButtons.forEach((b,i)=>b.onclick=()=>showFormat(i,true));
+showFormat(3);
+const regions={front:{Chest:'full-chest',Shoulders:'deltoids',Biceps:'biceps',Abs:'full-abs',Quads:'quadriceps',Calves:'calves'},back:{Traps:'trapezius',Triceps:'triceps',Lats:'lats',Glutes:'glutes',Hamstrings:'hamstrings',Calves:'calves'}};
+const sides=[...document.querySelectorAll('#views button')], selected={front:new Set(['Chest','Biceps']),back:new Set(['Lats','Triceps'])};
+let side='front';
+function draw(){
+ const body=get('#bodyModel');body.replaceChildren();
+ const layer=k=>{const img=add(body,'img');img.alt='';img.loading='lazy';img.src=assets+'live-heatmap/'+side+k+'-review.webp'};
+ layer('');
+ for(const name of selected[side])layer('-'+regions[side][name]);
+ body.setAttribute('aria-label',side+' view: '+([...selected[side]].join(', ')||'no selection'));
+ for(const b of get('#muscles').children)b.setAttribute('aria-pressed',selected[side].has(b.textContent));
+}
+function view(s){
+ side=s; sides.forEach(b=>b.setAttribute('aria-pressed',s===b.textContent.toLowerCase()));
+ get('#muscles').replaceChildren();
+ for(const name of Object.keys(regions[s])){
+  const b=add(get('#muscles'),'button',name);
+  b.onclick=()=>{const set=selected[side];if(set.has(name))set.delete(name);else set.add(name);draw()};
+ }
+ draw();
+}
+sides.forEach(b=>b.onclick=()=>view(b.textContent.toLowerCase()));get('#clearMap').onclick=()=>{selected[side].clear();draw()};view('front');
+const palette=get('#palette'),player=get('#model'),picker=get('#picker');
+function tint(hex,go=true){
+ const rgb=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255);
+ const matrix=rgb.map(c=>[c,(1-c)/2,(1-c)/2,0,0].join(' ')).join(' ')+' 0 0 0 1 0';
+ get('#matrix').setAttribute('values',matrix);
+ picker.value=hex;get('#hex').textContent=hex.toUpperCase();
+ get('#customLink').href=site+'custom-animations/?colour='+hex.slice(1)+'&utm_source=github&utm_medium=referral&utm_campaign=custom#muscle-highlight-preview';
+ for(const b of palette.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.hex===hex.toLowerCase());
+ if(go){player.play().catch(()=>{})}
+}
+for(const [name,hex] of Object.entries({Blue:'#155eef',Coral:'#f42e44',Emerald:'#00b17b',Violet:'#8939ff',Amber:'#ff9800'})){
+ const b=document.createElement('button');b.style.setProperty('--swatch',hex);b.dataset.hex=hex;b.title=name;b.setAttribute('aria-label',name);b.onclick=()=>tint(hex);palette.insertBefore(b,picker)
+}
+picker.oninput=()=>tint(picker.value);tint('#155eef',false);player.src+='#t=0.1';
+player.addEventListener('play',()=>{player.removeAttribute('poster')});
+get('#toFree').onclick=()=>{search.value='';get('#tabs button:last-child').click()};
+document.addEventListener('play',ev=>{for(const v of document.querySelectorAll('video'))if(v!==ev.target)v.pause()},true);
 </script></html>

@@ -1,12 +1,29 @@
-# Gym Motion · 3D exercise database
+<img src="https://gymmotion.com/assets/gym-motion-blue-black.webp" alt="Gym Motion" width="184">
 
-Search **3,727 exercises** by muscle, equipment or movement. Build a workout screen with a video preview, then match your licensed files by exercise ID.
+# 3D exercise database for fitness apps
 
-**[Get 30 free exercises without watermarks](https://gymmotion.com/free-animations/?utm_source=github&utm_medium=referral&utm_campaign=readme#gallery)** · [Browse the full library](https://gymmotion.com/videos/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Licence](https://gymmotion.com/license/)
+Explore **3,727 gym and home exercises** by muscle, equipment or name. See the same movement as a video, a looping GIF, a start-to-finish illustration and a biomechanical breakdown. Try the muscle map and colour controls in your browser, then use the JSON or CSV catalogue to build your own exercise picker.
 
-| [Deep Push-Up](https://gymmotion.com/videos/28-deep-push-up.html) | [Dumbbell Goblet Squat](https://gymmotion.com/videos/359-dumbbell-goblet-squat.html) | [Kettlebell Swing](https://gymmotion.com/videos/683-kettlebell-swing.html) |
-|:---:|:---:|:---:|
-| [![Deep push-up](https://gymmotion.com/assets/video-posters/28.webp)](https://gymmotion.com/videos/28-deep-push-up.html) | [![Goblet squat](https://gymmotion.com/assets/video-posters/359.webp)](https://gymmotion.com/videos/359-dumbbell-goblet-squat.html) | [![Kettlebell swing](https://gymmotion.com/assets/video-posters/683.webp)](https://gymmotion.com/videos/683-kettlebell-swing.html) |
+**[Open interactive showcase](https://gymmotioncloud.github.io/3d-exercise-database/)** · [Search exercises](https://gymmotioncloud.github.io/3d-exercise-database/#explorer) · [Get 30 free samples](https://gymmotion.com/free-animations/?utm_source=github&utm_medium=referral&utm_campaign=readme#gallery)
+
+## One movement, four formats
+
+Compare the seated hammer curl in four views. Choose a format for the screen you are building.
+
+| [Video · MP4](https://gymmotion.com/videos/) | [Biomechanical analysis](https://gymmotion.com/biomechanical-analysis/) |
+|:--|:--|
+| [![Hammer curl video](https://gymmotion.com/assets/formats/268-hammer-curl-mp4.webp)](https://gymmotioncloud.github.io/3d-exercise-database/#formats) | [![Annotated hammer curl](https://gymmotion.com/assets/formats/268-hammer-curl-biomechanical.webp)](https://gymmotioncloud.github.io/3d-exercise-database/#formats) |
+| Show grip, tempo and the full repetition in a workout player. | Explain movement phases and estimated joint angles in a coaching view. |
+| **[Animated GIF](https://gymmotion.com/animated-gifs/)** | **[Illustration · PNG](https://gymmotion.com/illustrations/)** |
+| <img src="https://gymmotion.com/assets/formats/268-hammer-curl.gif" width="200" alt="Hammer curl on repeat"> | ![Start and finish positions](https://gymmotion.com/assets/formats/268-hammer-curl-illustration-optimized.webp) |
+| Preview the movement on repeat in a compact exercise list. | Put the start and finish side by side in a plan, card or printable PDF. |
+
+## Interactive tools
+
+| [Live Muscle Heatmap](https://gymmotioncloud.github.io/3d-exercise-database/#heatmap) | [Custom muscle colours](https://gymmotioncloud.github.io/3d-exercise-database/#custom) |
+|:--|:--|
+| <img src="https://gymmotion.com/assets/live-heatmap/front-review.webp" width="99" alt="Front anatomy"> <img src="https://gymmotion.com/assets/live-heatmap/back-review.webp" width="99" alt="Back anatomy"> | ![Cable hanging knee raise with blue highlights](https://gymmotion.com/assets/custom-highlights/cable-hanging-knee-raise-blue.webp) |
+| Select multiple muscle groups, then flip the model. Use the [full heatmap](https://gymmotion.com/#live-heatmap) to export a PNG. | Pick a colour to see how the moving highlight looks against a neutral athlete. [Explore customisation](https://gymmotion.com/custom-animations/#muscle-highlight-preview). |
 
 ## [Try the live explorer](https://gymmotioncloud.github.io/3d-exercise-database/)
 
